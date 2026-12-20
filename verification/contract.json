@@ -1,0 +1,8 @@
+{
+  "scope": "WebRTC 多码率联播（Simulcast）层选择器：按可用带宽、目标分辨率上限与层活跃状态选择最优视频层。",
+  "domain": "三层（低/中/高）激活开关、可用带宽 kbps 与最大渲染高度组合。",
+  "mutant": [
+    "bw_kbps >= high_kbps && max_h >= 720",
+    "bw_kbps > high_kbps && max_h >= 720"
+  ]
+}
