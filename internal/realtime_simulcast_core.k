@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_simulcast_core;
 import std;
 
 fn layer_height(layer: i64) -> i64 {

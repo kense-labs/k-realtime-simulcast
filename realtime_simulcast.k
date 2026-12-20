@@ -1,6 +1,6 @@
 namespace realtime_simulcast;
 import std;
-import .internal.core;
+import .internal.realtime_simulcast_core;
 
 struct LayerChoice {
     ok:           bool = false,
@@ -32,13 +32,13 @@ fn choose_layer(
     let high_kbps: i64 = 1500;
 
     if high_active && bw_kbps >= high_kbps && max_h >= 720 {
-        return LayerChoice { ok: true, rc: 0, layer: 2, bitrate_kbps: high_kbps, height: core::layer_height(2) };
+        return LayerChoice { ok: true, rc: 0, layer: 2, bitrate_kbps: high_kbps, height: realtime_simulcast_core::layer_height(2) };
     }
     if mid_active && bw_kbps >= mid_kbps && max_h >= 360 {
-        return LayerChoice { ok: true, rc: 0, layer: 1, bitrate_kbps: mid_kbps, height: core::layer_height(1) };
+        return LayerChoice { ok: true, rc: 0, layer: 1, bitrate_kbps: mid_kbps, height: realtime_simulcast_core::layer_height(1) };
     }
     if low_active && bw_kbps >= low_kbps && max_h >= 180 {
-        return LayerChoice { ok: true, rc: 0, layer: 0, bitrate_kbps: low_kbps, height: core::layer_height(0) };
+        return LayerChoice { ok: true, rc: 0, layer: 0, bitrate_kbps: low_kbps, height: realtime_simulcast_core::layer_height(0) };
     }
     return LayerChoice { ok: false, rc: 2, .. };
 }
