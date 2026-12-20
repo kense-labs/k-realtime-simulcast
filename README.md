@@ -1,6 +1,6 @@
 # k-realtime-simulcast
 
-K0558 · 多码率选择 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0558 · 多码率选择 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WebRTC 多码率联播（Simulcast）层选择器：按可用带宽、目标分辨率上限与层活跃状态选择最优视频层。
 
@@ -11,7 +11,7 @@ WebRTC 多码率联播（Simulcast）层选择器：按可用带宽、目标分�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_simulcast;`：
 
 ```sh
-k add kense-labs/k-realtime-simulcast --version "^0.1.0"
+k add kense-labs/k-realtime-simulcast --version "^0.1.1"
 k lock
 k audit
 ```
