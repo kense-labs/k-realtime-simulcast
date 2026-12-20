@@ -17,5 +17,14 @@ fn main() {
     // 03: high paused falls back to mid
     let r3 = realtime_simulcast::choose_layer(3000, 1080, true, true, false);
     assert(r3.ok && r3.layer == 1);
+    // diagnostic coverage
+    assert(realtime_simulcast::simulcast_diagnostic(0) == "ok");
+    assert(realtime_simulcast::simulcast_diagnostic(1) == "invalid_bandwidth_or_height");
+    assert(realtime_simulcast::simulcast_diagnostic(2) == "no_eligible_simulcast_layer");
+    assert(realtime_simulcast::simulcast_diagnostic(99) == "unknown_simulcast_error");
+    assert(realtime_simulcast::simulcast_diagnostic(-1) == "unknown_simulcast_error");
+    // edge coverage
+    let r4 = realtime_simulcast::choose_layer(200, 180, true, true, true);
+    assert(r4.ok && r4.layer == 0 && r4.height == 180);
     print("E2E OK");
 }
