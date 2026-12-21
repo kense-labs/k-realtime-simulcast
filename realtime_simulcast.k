@@ -10,14 +10,14 @@ struct LayerChoice {
     height:       i64  = 0,
 }
 
-fn simulcast_diagnostic(rc: i64) -> const u8[:] {
+inline fn simulcast_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_bandwidth_or_height"; }
     if rc == 2 { return "no_eligible_simulcast_layer"; }
     return "unknown_simulcast_error";
 }
 
-fn choose_layer(
+inline fn choose_layer(
     bw_kbps:     i64,
     max_h:       i64,
     low_active:  bool,
